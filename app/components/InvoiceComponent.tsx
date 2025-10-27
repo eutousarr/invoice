@@ -68,7 +68,7 @@ const InvoiceComponent: React.FC<InvoiceComponentProps> = ({ invoice }) => {
         }, 0)
 
         const totalVAT = totalHT * (invoice.vatRate / 100);
-        return totalHT +  totalVAT
+        return totalHT
     }
 
 
