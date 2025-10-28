@@ -37,10 +37,10 @@ const InvoicePDF: React.FC<FacturePDFProps> = ({ invoice, totals }) => {
           format: "A4",
         });
 
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+        // const pdfWidth = pdf.internal.pageSize.getWidth();
+        // const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
 
-        pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+        pdf.addImage(imgData, "PNG", 0, 0, 210, 297);
         pdf.save(`facture-${invoice.id}-${invoice.name}.pdf`);
 
         confetti({
@@ -56,7 +56,7 @@ const InvoicePDF: React.FC<FacturePDFProps> = ({ invoice, totals }) => {
   };
 
   return (
-    <div className="mt-4 hidden lg:block">
+    <div className="mt-4 block">
       <div className="border-base-300 border-2 border-dashed rounded-xl p-5">
         <button
           onClick={handleDownloadPdf}
